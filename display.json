@@ -9,5 +9,5 @@
   "description": "EVENT: TAPE DELAY \u2014 analog tape echo processor (oaTapeDelay), wow/flutter modulation, feedback filtering & ping-pong delay.",
   "topic": "APK.audio/Gui/Display/TapeDelay",
   "autostart": false,
-  "app": "APK:Softapps/AUDIO.TapeDelay/index.html"
+  "app": "APK:Softapps/AUDIO/AUDIO.TapeDelay/index.html"
 }
