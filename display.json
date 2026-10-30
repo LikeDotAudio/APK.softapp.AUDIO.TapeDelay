@@ -1,13 +1,14 @@
 {
   "id": "TapeDelay",
   "name": "Tape Delay & Echo",
-  "icon": "\ud83d\udcfc",
+  "icon": "📼",
   "group": "Pipeline",
-  "subGroup": "01 \u00b7 Event",
+  "subGroup": "01 · Event",
   "kind": "web",
   "class": "execution",
-  "description": "EVENT: TAPE DELAY \u2014 analog tape echo processor (oaTapeDelay), wow/flutter modulation, feedback filtering & ping-pong delay.",
-  "topic": "APK.audio/Gui/Display/TapeDelay",
+  "description": "EVENT: TAPE DELAY — PLACEHOLDER: no interface or engine in this repo yet, and its page says so. The tape delay runs today inside AUDIO.Sampler (AUDIO.Sampler/libControl/Effects/TapeDelay/oaTapeDelay.js).",
   "autostart": false,
-  "app": "APK:Softapps/AUDIO/AUDIO.TapeDelay/index.html"
+  "app": "APK:Softapps/AUDIO/AUDIO.TapeDelay/index.html",
+  "entry": "index.html",
+  "tech": "web"
 }
