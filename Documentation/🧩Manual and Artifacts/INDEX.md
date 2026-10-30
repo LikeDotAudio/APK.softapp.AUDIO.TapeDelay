@@ -7,5 +7,6 @@ How to use it and how it is built.
 <!-- wiki:index -->
 | Page | What |
 |---|---|
-| [ARCHITECTURE_NOTES.md](ARCHITECTURE_NOTES.md) | Architecture Notes & Technical Specs — AUDIO.TapeDelay |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — AUDIO.TapeDelay |
+| [SMOKE.md](SMOKE.md) | Smoke test — AUDIO.TapeDelay |
 <!-- /wiki:index -->
