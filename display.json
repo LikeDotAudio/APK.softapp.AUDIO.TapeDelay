@@ -1,14 +1,8 @@
 {
-  "id": "TapeDelay",
   "name": "Tape Delay & Echo",
   "icon": "📼",
   "group": "Pipeline",
   "subGroup": "01 · Event",
-  "kind": "web",
-  "class": "execution",
-  "description": "EVENT: TAPE DELAY — PLACEHOLDER: no interface or engine in this repo yet, and its page says so. The tape delay runs today inside AUDIO.Sampler (AUDIO.Sampler/libControl/Effects/TapeDelay/oaTapeDelay.js).",
-  "autostart": false,
-  "app": "APK:Softapps/AUDIO/AUDIO.TapeDelay/index.html",
-  "entry": "index.html",
-  "tech": "web"
+  "description": "EVENT: TAPE DELAY — a pointer: this tile opens AUDIO.Sampler, the home of the four tape-echo send buses (look for the tape delay editor in the effects rack). Nothing is built in this repo.",
+  "app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"
 }

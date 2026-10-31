@@ -1,17 +1,46 @@
 # Architecture — AUDIO.TapeDelay
 
-## Use
-Open **Tape Delay & Echo** from the APK:OS Launch Pad, or `APK:Softapps/AUDIO/AUDIO.TapeDelay/index.html` on any portal (`/APK:Softapps/AUDIO/AUDIO.TapeDelay/index.html`). It shows a header ("Tape Delay & Echo") over an empty `<main id="app-viewport">`. To use the tool the entry is named for, open **AUDIO.Sampler**.
+How to use this entry, and how it works.
 
-## Files
-| File | Role |
-|---|---|
-| `display.json` | Manifest the Launch Pad reads: `id`, name, icon, group, `kind: web`, `app` path, declared topic `APK.audio/Gui/Display/TapeDelay`. |
-| `index.html` | Static frame: inline `<style>`, one link to a missing `apkos.css`, no script, no audio context, no bus. |
-| `Documentation/` | This wiki. |
+## Using it
+* **Open it**: the Launch Pad tile *Tape Delay & Echo*. It opens AUDIO.Sampler (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html`) in a window; inside it, look for the tape delay editor in the effects rack.
+* **To change the tile**: edit `display.json`, then regenerate the snapshot
+  (`python3 PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py`).
+* **To change the four tape-echo send buses**: work in AUDIO.Sampler (`libControl/Effects/TapeDelay/`) and run its `./build.sh`.
 
-## Where the code is
-`AUDIO.Sampler/libControl/Effects/TapeDelay/`: `oaTapeDelay.js` (the four tape-echo send buses, AudioWorklet with a native fallback), `oaTapeDelayPresets.js`, `TapeDelayEditor.jsx` (faceplate). The Sampler's `build.mjs` compiles it into `dist/app.js`, `dist/fx.js` (the engines) and `dist/gui.js` (the faceplate); APK:OS sound pages load those bundles. Edit there and run that repo's `./build.sh` — nothing in this repository builds, loads or tests it.
+## What is in this repository
 
-## Data flow
-None: no input is read, nothing is stored, nothing is sent.
+| File | What it is | Read by |
+|---|---|---|
+| `display.json` | `name`, `icon`, `group`, `subGroup`, `description`, and `app` — the Sampler's page as a portal path | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py` |
+| `README.md` | The front door | people |
+| `Documentation/` | This wiki | — |
+
+There is no page. `walk_project()` finds no `index.html`, takes the folder's own `display.json` as declared, and ends the
+chain there as a `folder` tile; `place_app()` copies the portal-path `app` onto it, and
+`OS.mountProjectApp` frames `OS.projectAppUrl(app)` — the Sampler page — instead of showing a folder.
+Every key in `display.json` is one the walker reads; the inert `id`, `kind`, `class`, `autostart`, `entry`, `tech` and
+`topic` keys were dropped on 2026-10-30.
+
+## Check it
+Run the walker over the tree and look at this tile (from the monorepo root):
+
+```sh
+python3 - <<'EOF'
+import importlib.util, sys
+p = 'PODS/POD.THIN/WEB.OsApi/SRC/server.py'; sys.path.insert(0, 'PODS/POD.THIN/WEB.OsApi/SRC')
+s = importlib.util.spec_from_file_location('s', p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+def walk(n):
+    if n.get('path', '').endswith('/AUDIO.TapeDelay'): print(n)
+    for c in n.get('children', []): walk(c)
+for root in m.project_apps()['roots']: walk(root)
+EOF
+```
+
+It must print one node with `"tech": "folder"` and `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"`, and
+`PODS/POD.THIN/Softapps/AUDIO/AUDIO.Sampler/index.html` must exist.
+
+## History that explains the shape
+* PLAN-3324.01 (2026-09-26) removed the `src/` copies of Sampler components that once sat here: a copy nothing loads drifts.
+* 2026-10-30 (architecture audit): the placeholder `index.html` went — it was a dead end with its own palette copy and a
+  sibling-path link. It is at commit `0c13890`.
