@@ -11,7 +11,7 @@ How it is built, tested and shipped, and where it lands.
 | Bench image | `PODS/POD.THIN/WEB.Frontend-Assets/Docker/Dockerfile` copies `PODS/POD.THIN/Softapps` into `/srv/www/Softapps`; Storage-Portal (:8080) proxies `/APK:Softapps/` to it (PLAN-3421.01). Rebuild with `up-stack.sh WEB.Frontend-Assets`. | no |
 | Menu | `WEB.OsApi` walks the checkout into `OS/system/project-apps.json` (`build_os_manifests.py` writes the static snapshot). | when the OsApi rewalks |
 
-**Part of**: the APK:OS Launch Pad — this tile opens AUDIO.Sampler (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html`).
+**Part of**: the APK:OS Launch Pad — this tile opens AUDIO.Sampler on its `#/tapedelay` view (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/tapedelay`).
 
 ## Delivered from the 2026-10-30 audit
 - **The tile is a pointer into AUDIO.Sampler** — `index.html` removed (it was a dead-end placeholder; recoverable at `0c13890`); `display.json` now says `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"`, which `place_app()` carries and the Launch Pad frames (`OS.projectAppUrl`) — the AUDIO.reader pointer form; the walker convention for OS windows (`launcher` / `route`) does not apply because the Sampler has no OS window. Part of the APK:OS Launch Pad. Verified by running WEB.OsApi's `project_apps()`: the tile is a `folder` node with that `app`, and `AUDIO.Sampler/index.html` exists. Moving the code here was not chosen (PRINCIPLES, "Kept by design").
@@ -20,3 +20,4 @@ How it is built, tested and shipped, and where it lands.
 - **Kept by design: two tiles, one app** — this tile sits where people look for the feature and opens the one Sampler page; nothing is copied (PRINCIPLES).
 - **Unused `topic`** — `APK.audio/Gui/Display/TapeDelay` is not declared any more (checked: absent from `display.json`); nothing published it.
 - **WS-07 brand accent as an rgb() literal** (from the SDK/contracts audit) — closed by removing `index.html` in `5497289`: the `--pal-orange: rgb(244, 144, 44)` line no longer exists, and nothing in this repo carries a colour. Checked with `grep -rn "rgb(\|pal-orange\|#f4902c"` over the repo (no hits outside docs). Its root roadmap card is `LOOSE-sdk-audio-tapedelay` (deletion handed off to W08).
+- **The tile opens the feature, not just the Sampler** — was "kept by design: no deep link yet"; AUDIO.Sampler `d7d879b` added deep links, so `display.json` `app` is now `APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/tapedelay` (declared in the Sampler's `exports.json` `bundles.app.deepLinks`). Verified with WEB.OsApi `project_apps()`: the tile carries that `app`; `OS.webAppEntry` keeps the fragment as the URL suffix.
