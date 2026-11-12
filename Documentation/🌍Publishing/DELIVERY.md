@@ -22,5 +22,11 @@ How it is built, tested and shipped, and where it lands.
 - **WS-07 brand accent as an rgb() literal** (from the SDK/contracts audit) — closed by removing `index.html` in `5497289`: the `--pal-orange: rgb(244, 144, 44)` line no longer exists, and nothing in this repo carries a colour. Checked with `grep -rn "rgb(\|pal-orange\|#f4902c"` over the repo (no hits outside docs). Its root roadmap card is `LOOSE-sdk-audio-tapedelay` (deletion handed off to W08).
 - **The tile opens the feature, not just the Sampler** — was "kept by design: no deep link yet"; AUDIO.Sampler `d7d879b` added deep links, so `display.json` `app` is now `APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/tapedelay` (declared in the Sampler's `exports.json` `bundles.app.deepLinks`). Verified with WEB.OsApi `project_apps()`: the tile carries that `app`; `OS.webAppEntry` keeps the fragment as the URL suffix.
 
+## Delivered 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- wiki: lanes, README and smoke result refreshed (wiki.py + smoke.py) (`020053a`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
