@@ -9,7 +9,7 @@ says which of them this repository keeps, and where.
 1. **One source, no copies.** The code for the four tape-echo send buses is kept once, in AUDIO.Sampler. This repository carries no code, no page and
    no palette. — the tree: `display.json`, `README.md`, `Documentation/`.
 2. **A folder declares itself** (Soft Apps law 1). `display.json` is the whole registration; no OS code changes to add,
-   move or remove the tile. — `walk_project()` / `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py`.
+   move or remove the tile. — `walk_project()` / `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`.
 3. **An address, not a file path into another repo.** The tile names the Sampler by its portal address
    (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/tapedelay`): the page the Sampler's own `display.json` publishes, plus a deep link the Sampler declares in `exports.json` (`bundles.app.deepLinks`), not by `../AUDIO.Sampler/`.
 4. **Configuration is only what is read.** Every key in `display.json` is one the walker reads.
@@ -25,4 +25,4 @@ says which of them this repository keeps, and where.
   of its features into one bundle (`build.mjs`, `sources*.json`) and its tests gate that build; splitting one feature out would
   need a versioned module boundary that nothing else needs yet. The pointer is reversible: add a page here and point `app` at it.
 
-Measured against the code on 2026-10-30.
+Measured against the code on 2026-12-24.

@@ -9,7 +9,7 @@
 * **Family**: AUDIO — `PODS/POD.THIN/Softapps/AUDIO/`
 * **Launch Pad**: group `Pipeline`, sub-group `01 · Event` (`display.json`).
 * **The tile**: `display.json` says `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/tapedelay"`, a portal address with the Sampler's deep link. `place_app()` in
-  `PODS/POD.THIN/WEB.OsApi/SRC/server.py` carries a portal-path `app` onto the tile, and the Launch Pad frames it
+  `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py` carries a portal-path `app` onto the tile, and the Launch Pad frames it
   (`OS.projectAppUrl`, `OS/Apps/Project/mount-project-app/`). It is the same pointer form `AUDIO.reader` uses; a folder that
   points at an OS **window** says `"route"` instead (`HARDWARE.Bluetooth`), or has no manifest and is named by the OS
   display's `"launcher"` (`CAPTURE.Extractor`, `HARDWARE.BareMetal`). The Sampler has no OS window, so the page address is the stable
@@ -55,6 +55,12 @@ Detail: [`Documentation/🏛Philosophy/PRINCIPLES.md`](Documentation/%F0%9F%8F%9
 
 ## 📚 Wiki
 Principles, architecture and delivery: [Documentation/README.md](Documentation/README.md).
+
+## Manual and references
+* [User manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md)
+* [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md)
+* [Character of the code](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md)
+* [Development ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-11-12 00:15 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)

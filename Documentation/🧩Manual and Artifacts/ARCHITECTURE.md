@@ -12,7 +12,7 @@ How to use this entry, and how it works.
 
 | File | What it is | Read by |
 |---|---|---|
-| `display.json` | `name`, `icon`, `group`, `subGroup`, `description`, and `app` — the Sampler's page as a portal path plus the deep link `#/tapedelay` | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py` |
+| `display.json` | `name`, `icon`, `group`, `subGroup`, `description`, and `app` — the Sampler's page as a portal path plus the deep link `#/tapedelay` | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py` |
 | `README.md` | The front door | people |
 | `Documentation/` | This wiki | — |
 
@@ -23,18 +23,18 @@ Every key in `display.json` is one the walker reads; the inert `id`, `kind`, `cl
 `topic` keys were dropped on 2026-10-30.
 
 ## Check it
-Run the walker over the tree and look at this tile (from the monorepo root):
+Run the walker over the tree and look at this tile (from the monorepo root; read-only):
 
 ```sh
-python3 - <<'EOF'
-import importlib.util, sys
-p = 'PODS/POD.THIN/WEB.OsApi/SRC/server.py'; sys.path.insert(0, 'PODS/POD.THIN/WEB.OsApi/SRC')
-s = importlib.util.spec_from_file_location('s', p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
-def walk(n):
-    if n.get('path', '').endswith('/AUDIO.TapeDelay'): print(n)
-    for c in n.get('children', []): walk(c)
-for root in m.project_apps()['roots']: walk(root)
-EOF
+cd PODS/POD.THIN/WEB.OsApi/SRC
+PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+import server
+from osapi import apps
+def walk(node):
+    if node.get('path', '').endswith('/AUDIO.TapeDelay'): print(node)
+    for child in node.get('children', []): walk(child)
+for root in apps.project_apps()['roots']: walk(root)
+PY
 ```
 
 It must print one node with `"tech": "folder"` and `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/tapedelay"`, and
