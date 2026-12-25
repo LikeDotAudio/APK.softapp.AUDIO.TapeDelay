@@ -16,7 +16,7 @@ The Launch Pad walker reads this file. It is the only registration of the tile.
 
 The walker is `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`. The manifest name is fixed at `WEB.OsApi/SRC/osapi/apps.py:80`.
 The function that accepts a portal `app` address is `WEB.OsApi/SRC/osapi/apps.py:113`.
-The function that puts `app` on the tile is `WEB.OsApi/SRC/osapi/apps.py:118`.
+The function that builds the tile is `WEB.OsApi/SRC/osapi/apps.py:118`; it copies `app` at `:156`.
 
 ## Address: a Sampler deep link
 * Address: `APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/tapedelay`.
@@ -29,3 +29,6 @@ The function that puts `app` on the tile is `WEB.OsApi/SRC/osapi/apps.py:118`.
 The unit settings are in `localStorage` under the key `oaDelay`. The delay processor is the AudioWorklet `oa-tape-echo`, with a native fallback.
 
 The Sampler owns the panel contracts. Read them in [the Sampler contracts](https://github.com/LikeDotAudio/APK.softapp.AUDIO.Sampler/tree/main/Documentation).
+
+## Audit coverage
+Read: `README.md`, `display.json`. This repository holds no other first-party file outside `Documentation/`.
